@@ -1,0 +1,93 @@
+[
+    {
+        "id": "af0294eb42158c25",
+        "type": "tab",
+        "label": "Flow 2",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "ddbd88405e1e2a08",
+        "type": "rpi-sensehatsim out",
+        "z": "af0294eb42158c25",
+        "name": "",
+        "x": 600,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "f333cfd1c7d8224c",
+        "type": "function",
+        "z": "af0294eb42158c25",
+        "name": "Drawing",
+        "func": "function drawSmile() {\n    msg.payload = \"*,*,black,0,*,#ffffff,*,0,#ffffff,7,*,#ffffff,*,7,#ffffff,1-2,2-3,red,5-6,2-3,red,1,5,red,1-6,6,red,6,5,red\"\n}\n\nfunction drawFlower() {\n    msg.payload =\"*,*,black,2,1,#ff69b4,5,1,#ff69b4,1,2,#ff69b4,6,2,#ff69b4,1,3,#ff69b4,6,3,#ff69b4,2,4,#ff69b4,5,4,#ff69b4,3,2,yellow,4,2,yellow,3,3,yellow,4,3,yellow,3,5,green,3,6,green,3,7,green,2,6,green,4,6,green\";\n}\n\nfunction drawCheckmark() {\n    msg.payload =\"*,*,black,1,5,#00ff00,2,6,#00ff00,3,5,#00ff00,4,4,#00ff00,5,3,#00ff00,6,2,#00ff00\";\n}\n\nif(msg.payload === \"smile\") {\n    drawSmile();\n}\n\nif(msg.payload === \"flower\") {\n    drawFlower();\n}\n\nif(msg.payload === \"checkmark\") {\n    drawCheckmark();\n}\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 380,
+        "wires": [
+            [
+                "ddbd88405e1e2a08"
+            ]
+        ]
+    },
+    {
+        "id": "0462e506b19ec495",
+        "type": "ui_text_input",
+        "z": "af0294eb42158c25",
+        "name": "",
+        "label": "",
+        "tooltip": "",
+        "group": "4245457b1614c11d",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "passthru": true,
+        "mode": "text",
+        "delay": 300,
+        "topic": "topic",
+        "sendOnBlur": true,
+        "className": "",
+        "topicType": "msg",
+        "x": 160,
+        "y": 360,
+        "wires": [
+            [
+                "f333cfd1c7d8224c"
+            ]
+        ]
+    },
+    {
+        "id": "4245457b1614c11d",
+        "type": "ui_group",
+        "name": "Temperature",
+        "tab": "dba15525b1af5e8a",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "dba15525b1af5e8a",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "deeafc724887d626",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-pi-sense-hat-simulator": "0.1.0",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]

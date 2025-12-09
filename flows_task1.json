@@ -1,0 +1,304 @@
+[
+    {
+        "id": "83a453915bd834ad",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "fbd620b887872e3e",
+        "type": "rpi-sensehatsim in",
+        "z": "83a453915bd834ad",
+        "name": "",
+        "motion": false,
+        "env": true,
+        "stick": true,
+        "x": 220,
+        "y": 240,
+        "wires": [
+            [
+                "b1e2a3748beeaddd",
+                "33452c774e278a00",
+                "1b30f9c7e52fa915"
+            ]
+        ]
+    },
+    {
+        "id": "1b30f9c7e52fa915",
+        "type": "function",
+        "z": "83a453915bd834ad",
+        "name": "SetTemperature",
+        "func": "let temp = msg.payload.temperature;\nmsg.payload = temp;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 140,
+        "wires": [
+            [
+                "bb54a7596640e5ae",
+                "576141cee43d6367"
+            ]
+        ]
+    },
+    {
+        "id": "33452c774e278a00",
+        "type": "function",
+        "z": "83a453915bd834ad",
+        "name": "SetHumidity",
+        "func": "let hum = msg.payload.humidity;\nmsg.payload = hum;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 240,
+        "wires": [
+            [
+                "be8f9675ee044989",
+                "89d78acdf686a63d"
+            ]
+        ]
+    },
+    {
+        "id": "b1e2a3748beeaddd",
+        "type": "function",
+        "z": "83a453915bd834ad",
+        "name": "SetPressure",
+        "func": "let pressure = msg.payload.pressure;\nmsg.payload = pressure;\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 360,
+        "wires": [
+            [
+                "ab673a1f7cf9b5d9",
+                "63ebc456f71b6af3"
+            ]
+        ]
+    },
+    {
+        "id": "bb54a7596640e5ae",
+        "type": "ui_gauge",
+        "z": "83a453915bd834ad",
+        "name": "",
+        "group": "358aed18ffd38d5a",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "temperature",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 770,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "576141cee43d6367",
+        "type": "ui_text",
+        "z": "83a453915bd834ad",
+        "group": "358aed18ffd38d5a",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "T",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 750,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "89d78acdf686a63d",
+        "type": "ui_gauge",
+        "z": "83a453915bd834ad",
+        "name": "",
+        "group": "2464b42f200eff50",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "humidity",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 760,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "be8f9675ee044989",
+        "type": "ui_text",
+        "z": "83a453915bd834ad",
+        "group": "2464b42f200eff50",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "H",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 750,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "63ebc456f71b6af3",
+        "type": "ui_gauge",
+        "z": "83a453915bd834ad",
+        "name": "",
+        "group": "5c69c7cedb3499b2",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "gtype": "gage",
+        "title": "pressure",
+        "label": "units",
+        "format": "{{value}}",
+        "min": 0,
+        "max": 10,
+        "colors": [
+            "#00b500",
+            "#e6e600",
+            "#ca3838"
+        ],
+        "seg1": "",
+        "seg2": "",
+        "diff": false,
+        "className": "",
+        "x": 760,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "ab673a1f7cf9b5d9",
+        "type": "ui_text",
+        "z": "83a453915bd834ad",
+        "group": "5c69c7cedb3499b2",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "P",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "className": "",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#000000",
+        "x": 750,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "358aed18ffd38d5a",
+        "type": "ui_group",
+        "name": "Temperature",
+        "tab": "6c7538e20f3b79fe",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2464b42f200eff50",
+        "type": "ui_group",
+        "name": "Humidity",
+        "tab": "9bb5d9d5344cd7d7",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "5c69c7cedb3499b2",
+        "type": "ui_group",
+        "name": "Pressure",
+        "tab": "dee068afe5d41833",
+        "order": 1,
+        "disp": true,
+        "width": 6,
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "6c7538e20f3b79fe",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "9bb5d9d5344cd7d7",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "dee068afe5d41833",
+        "type": "ui_tab",
+        "name": "Home",
+        "icon": "dashboard",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "f30ad2dec19f6691",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-node-pi-sense-hat-simulator": "0.1.0",
+            "node-red-dashboard": "3.6.6"
+        }
+    }
+]
